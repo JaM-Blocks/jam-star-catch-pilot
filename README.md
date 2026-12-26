@@ -1,2 +1,6 @@
-# jam-star-catch-pilot
-JaM Blocks · 42f68a77907f80b7cfc51d0bc1062c5f30c481f748c199fa28c87d5495bdb4ab
+# Поймай звезду
+
+Static browser game. Open dist/index.html or run
+`python3 -m http.server 8000 --directory dist` and visit http://localhost:8000.
+Use the controls shown in the game. Run `node tests/files.mjs` to verify the release.
+Netlify publishes dist/ from main without a build command.

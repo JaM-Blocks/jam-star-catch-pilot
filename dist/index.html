@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Поймай звезду · v1.0.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#121433;color:#fff9de;font-family:system-ui,sans-serif}
+main{width:min(94%,760px);padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,36px);margin:0}output{color:#ffdc65;font-size:1.28rem;font-weight:bold}
+p{margin:10px 0}
+#sky{height:clamp(180px,58svh,570px);position:relative;overflow:hidden;border:2px solid #838af4;border-radius:26px;margin:12px 0;
+background:radial-gradient(circle at 70% 22%,#ffe8ff33,transparent 36%),linear-gradient(165deg,#262566,#7345ad 76%,#ef93a9)}
+#sky:before{content:"";position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 15% 50%,#fff,transparent) 0 0/47px 59px,radial-gradient(2px 2px at center,#ffe6ba,transparent) 0 0/91px 83px}
+#sky:after{content:"";position:absolute;inset:78% 0 0;background:#29265d;clip-path:polygon(0 26%,15% 74%,30% 42%,37% 66%,62% 5%,72% 45%,92% 20%,100% 52%,100% 100%,0 100%);pointer-events:none}
+button{color:inherit;background:#36376a;border:none;border-radius:16px;font:inherit;font-weight:bold;cursor:pointer;min-height:46px;padding:10px 14px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff}
+#star{position:absolute;z-index:1;transform:translate(-50%,-50%);left:50%;top:50%;width:80px;height:80px;display:grid;place-items:center;padding:0;background:none;color:#ffd542;filter:drop-shadow(0 5px 0 #b95829) drop-shadow(0 0 13px #ffe67199)}
+#star[hidden]{display:none}
+#star:before{content:"";position:absolute;inset:3px;background:currentColor;clip-path:polygon(50% 0,65% 32%,100% 38%,74% 62%,81% 100%,50% 82%,19% 100%,26% 62%,0 38%,35% 32%)}
+#star span{position:relative;color:#502f37;letter-spacing:1px;font-size:1.1rem}
+#sky p{position:absolute;inset:30% 10%;font-weight:800;text-align:center;font-size:1.7rem}
+small{opacity:.8}
+</style></head>
+<body><main>
+<header><h1>Поймай звезду</h1><output aria-live="polite"></output></header>
+<p>Нажми на звезду 5 раз. Можно играть пробелом.</p>
+<div id="sky">
+<button id="star" aria-label="Поймать звезду"><span>•ᴗ•</span></button>
+<p aria-live="polite" hidden></p>
+</div>
+<footer><button id="restart">Сначала</button><button id="pause">Пауза</button><small>v1.0.0</small></footer>
+</main><script>
+const star=document.querySelector('#star'), sky=document.querySelector('#sky'), pause=document.querySelector('#pause')
+const message=sky.querySelector('p'), score=document.querySelector('output')
+let count=0, paused=false
+const goal=5
+function update(){
+  score.textContent=count+' / '+goal
+  message.hidden=!(star.hidden=paused||count===goal)
+  message.textContent=paused?'Передышка':'Ура! Все звёзды твои!'
+  pause.textContent=paused?'Продолжить':'Пауза'
+  pause.disabled=count===goal
+  
+}
+function move(){
+  star.style.left=(15+Math.random()*70)+'%'
+  star.style.top=(26+Math.random()*48)+'%'
+}
+star.onclick=()=>{if(!paused&&count<goal){count++;move();update()}}
+pause.onclick=()=>{paused=!paused;update();if(!paused)star.focus()}
+document.querySelector('#restart').onclick=()=>{count=0;paused=false;move();update();star.focus()}
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(!e.repeat)star.click()}
+})
+update()
+</script></body></html>
