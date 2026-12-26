@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Поймай звезду · v1.0.0</title>
+<title>Поймай звезду · v1.1.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:#121433;color:#fff9de;font-family:system-ui,sans-serif}
@@ -24,24 +24,24 @@ small{opacity:.8}
 </style></head>
 <body><main>
 <header><h1>Поймай звезду</h1><output aria-live="polite"></output></header>
-<p>Нажми на звезду 5 раз. Можно играть пробелом.</p>
+<p>Нажми на звезду 10 раз. Можно играть пробелом.</p>
 <div id="sky">
 <button id="star" aria-label="Поймать звезду"><span>•ᴗ•</span></button>
 <p aria-live="polite" hidden></p>
 </div>
-<footer><button id="restart">Сначала</button><button id="pause">Пауза</button><small>v1.0.0</small></footer>
+<footer><button id="restart">Сначала</button><button id="pause">Пауза</button><small>v1.1.0</small></footer>
 </main><script>
 const star=document.querySelector('#star'), sky=document.querySelector('#sky'), pause=document.querySelector('#pause')
 const message=sky.querySelector('p'), score=document.querySelector('output')
 let count=0, paused=false
-const goal=5
+const goal=10
 function update(){
   score.textContent=count+' / '+goal
   message.hidden=!(star.hidden=paused||count===goal)
   message.textContent=paused?'Передышка':'Ура! Все звёзды твои!'
   pause.textContent=paused?'Продолжить':'Пауза'
   pause.disabled=count===goal
-  
+  star.style.color=['#ffd542','#8affdd','#ffbdee'][count%3];star.querySelector('span').textContent=count>=5?'^ᴗ^':'•ᴗ•'
 }
 function move(){
   star.style.left=(15+Math.random()*70)+'%'
